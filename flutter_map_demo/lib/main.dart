@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:google_map_api/CustomInfoWindow/custom_info_window.dart';
 import 'package:google_map_api/MyPolygone/my_polygone.dart';
 import 'package:google_map_api/MyPolyline/my_polyline.dart';
-
-void main() {
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+void main() async {
+  await dotenv.load(fileName: ".env");
   runApp(const MyApp());
 }
 
