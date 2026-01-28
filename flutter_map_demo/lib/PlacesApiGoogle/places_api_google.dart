@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class PlacesApiGoogleMapSearch extends StatefulWidget {
   const PlacesApiGoogleMapSearch({super.key});
@@ -29,7 +30,7 @@ class _PlacesApiGoogleMapSearchState extends State<PlacesApiGoogleMapSearch> {
   /// input parametresi, kullanıcı tarafından girilen metni temsil ediyor ve 
   /// bu metin API istek URL'sine ekleniyor. API anahtarı (googlePlacesApiKey) ve oturum token'ı (tokenForSession) da bu isteğe ekleniyor.
   Future<void> makeSuggestion(String input) async {
-    String googlePlacesApiKey = 'AIzaSyDiX8dgqrNM7i-mXxVej36tPCe1rVVEli0';
+    String googlePlacesApiKey = dotenv.env['GOOGLE_PLACES_API_KEY'] ?? '';
     String groundURL =
         'https://maps.googleapis.com/maps/api/place/autocomplete/json';
 

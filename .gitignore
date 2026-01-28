@@ -1,7 +1,0 @@
-# Flutter/Dart
-build/
-*.lock
-*.log
-.packages
-.pub-cache/
-.env
